@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RescueBench · Wearable monitor</title>
+<style>
+*{box-sizing:border-box}body{background:#0b121a;color:#eef5fa;font:16px/1.45 system-ui;margin:0}
+main{max-width:850px;margin:auto;padding:6vh 5vw}header,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+small,label,#mode{font:600 12px monospace;letter-spacing:1px;color:#7edbcd}h1{font-size:clamp(30px,6vw,48px);letter-spacing:-1px;margin:12px 0}
+nav{justify-content:flex-start}button{background:#1d3043;border:1px solid #395169;color:white;border-radius:9px;font:bold 15px system-ui;padding:13px;cursor:pointer}button:first-child{background:#89edcd;color:#10262d}button:disabled{opacity:.5}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+article{border:1px solid #2c4052;background:#12202f;border-radius:14px;padding:20px}
+strong{display:block;font-size:32px;font-variant-numeric:tabular-nums;margin-top:10px}
+span,footer{color:#a3b7c9;font-size:14px}#status{border-left:4px solid #77cdbf;padding:12px;background:#142433}
+#status.warn{border-color:#ff9369;color:#ffbf91}footer{margin-top:24px}
+</style>
+<main>
+<header><small>RESCUEBENCH / ESP32-S3</small><b id="mode">OFFLINE</b></header>
+<h1>Wearable monitor</h1>
+<nav><button id="link">Connect BLE</button><button id="demo">Simulate</button><button id="stop">Stop</button></nav>
+<p id="status" role="status">Connect a bench device or try simulated readings.</p>
+<section id="cards"></section>
+<footer>Research prototype only. Inactivity cannot establish fatigue. Gas resistance cannot identify a toxic gas. Do not rely on this display for health or rescue decisions.</footer>
+</main>
+<script src="packet.js"></script>
+<script src="app.js"></script>
+</html>

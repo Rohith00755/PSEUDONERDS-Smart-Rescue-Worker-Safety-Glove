@@ -1,0 +1,21 @@
+name: Firmware and dashboard
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check alerts and BLE decoding
+        run: |
+          g++ -std=c++17 -Wall -Wextra tests/monitor.cpp -o /tmp/monitor
+          /tmp/monitor | node tests/dashboard.js
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Build ESP32-S3
+        run: |
+          URL=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$URL"
+          arduino-cli core install esp32:esp32@2.0.17 --additional-urls "$URL"
+          arduino-cli lib install "Adafruit MPU6050@2.2.9" "Adafruit BME680 Library@2.0.6" "SparkFun MAX3010x Pulse and Proximity Sensor Library@1.1.2"
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:FlashSize=16M,PartitionScheme=huge_app,PSRAM=opi firmware/Wearable

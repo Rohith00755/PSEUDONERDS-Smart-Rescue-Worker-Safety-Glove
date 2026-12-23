@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+const decode=require('../dashboard/packet');
+const fs=require('node:fs'),vm=require('node:vm');
+const bytes=Uint8Array.from(Buffer.from(fs.readFileSync(0,'utf8').trim(),'hex'));
+assert.deepEqual(decode(new DataView(bytes.buffer)),{
+  seq:65535,flags:16,pulse:null,oxygen:null,gas:null,flex:2047,idle:null,ref:1000});
+assert.throws(()=>decode(new DataView(new ArrayBuffer(15))));
+assert.throws(()=>decode(new DataView(new ArrayBuffer(16))));
+const nodes={},document={getElementById:id=>nodes[id]??={append(){}},createElement:()=>({})};
+let tick;
+const context={document,decode,setInterval:fn=>tick=fn,clearInterval:()=>{},navigator:{}};
+vm.runInNewContext(fs.readFileSync('dashboard/app.js','utf8'),context);
+nodes.demo.onclick();
+assert.equal(nodes.mode.textContent,'SIMULATED');
+for(let i=0;i<40;i++)tick();
+assert.match(nodes.status.textContent,/Gas resistance/);
+for(let i=0;i<20;i++)tick();
+assert.match(nodes.status.textContent,/inactivity/);
+nodes.stop.onclick();
+assert.equal(nodes.pulse.textContent,'—');
+assert.equal(nodes.mode.textContent,'OFFLINE');
+console.log('Monitor, packet and simulated dashboard checks passed');
