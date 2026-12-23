@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PSEUDONERDS | SIH control centre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101217;color:#f0f4f7;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:40px 24px}header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px}h1{font-size:clamp(30px,5vw,44px);margin:4px 0 8px;letter-spacing:-.04em}header p{margin:0;color:#bbc7d1}
+.tag{border:1px solid #d89762;color:#ffba83;padding:8px 12px;border-radius:6px;font:600 12px monospace;letter-spacing:.08em}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0}
+select,button{font:inherit;color:#eef4f8;border:1px solid #4a5666;border-radius:7px;padding:9px 12px;background:#202934}button{cursor:pointer}button.primary{background:#ee694d;color:#15181c;border-color:#ee694d;font-weight:700}
+button:focus-visible,select:focus-visible{outline:2px solid #75d8ff;outline-offset:3px}
+#status{background:#162b2f;border-left:4px solid #73d6c1;padding:14px 16px;border-radius:6px;margin-bottom:20px}
+#status.notice,#status.unavailable{background:#302321;border-color:#ff9679}#status strong{display:block}#status span{color:#c6cdd4}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{min-height:116px;background:#1a2029;border:1px solid #35414e;border-radius:9px;padding:15px;min-width:0}
+.tile h2{font:600 12px/1.4 system-ui,sans-serif;color:#b9c6d3;text-transform:uppercase;margin:0}
+.tile .value{font-size:clamp(20px,3vw,28px);overflow-wrap:anywhere;margin:8px 0 2px;font-variant-numeric:tabular-nums;font-weight:650}
+.tile small{color:#9fadb9}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:10px}
+.panel{border:1px solid #35414e;background:#171e26;border-radius:9px;padding:18px}.panel h2{font-size:16px;margin:0 0 12px}
+#events{margin:0;padding-left:22px;min-height:56px;color:#c3d0da;overflow-wrap:anywhere}#events li+li{margin-top:8px}footer{margin:22px 0;color:#9fadb9;font-size:13px}
+@media(max-width:600px){main{padding:24px 14px}.controls label{width:100%}.controls select{flex:1;min-width:0;width:100%}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body><main>
+<header><div><h1>Rescue monitoring</h1><p>PSEUDONERDS · Smart India Hackathon 2025 · PS 25213</p></div><div class="tag">SYNTHETIC DEMO</div></header>
+<div class="controls">
+<label for="scenario">Scenario</label><select id="scenario">
+<option value="normal">Routine monitoring</option><option value="warning">Sensor warning</option>
+<option value="offline">Wi-Fi outage / LoRa fallback</option><option value="lost">Telemetry unavailable</option>
+<option value="nofix">Location unavailable</option></select>
+<button class="primary" id="play">Start</button><button id="step">Next sample</button><button id="reset">Reset</button>
+</div>
+<div id="status" role="status" aria-live="polite"><strong id="headline">Routine monitoring</strong><span id="message">Synthetic sample ready</span></div>
+<section class="meta" aria-label="Connection overview">
+<div class="tile"><h2>Connection path</h2><div class="value" id="transport">—</div><small>Simulated; no network transmission</small></div>
+<div class="tile"><h2>GPS position</h2><div class="value" id="gps">—</div><small>Fictional demo coordinates</small></div>
+<div class="tile"><h2>Samples</h2><div class="value" id="seq">—</div><small>Received in this demo</small></div>
+</section>
+<section class="tiles" id="tiles" aria-label="Synthetic readings"></section>
+<section class="panel" style="margin-top:10px"><h2>Scenario event log</h2><ol id="events"></ol></section>
+<footer>All values are synthetic. Alerts are scripted, not diagnostic thresholds. Gas resistance and raw ADC counts do not establish gas concentration. No personal data is captured or transmitted.</footer>
+</main><script src="model.js"></script><script src="app.js"></script></body>
+</html>

@@ -11,6 +11,7 @@ jobs:
         run: |
           g++ -std=c++17 -Wall -Wextra tests/monitor.cpp -o /tmp/monitor
           /tmp/monitor | node tests/dashboard.js
+          node tests/sih-demo.js
       - uses: arduino/setup-arduino-cli@v2
       - name: Build ESP32-S3
         run: |

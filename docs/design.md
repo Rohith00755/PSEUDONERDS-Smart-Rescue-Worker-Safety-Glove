@@ -1,6 +1,8 @@
 # Rescue worker safety wearable
 
-**Team project · ESP32-S3 system design**
+**Team PSEUDONERDS · Reconstructed ESP32-S3 bench design**
+
+For the original SIH 2025 project scope, see [SIH design and implementation status](sih2025.md).
 
 During a rescue, a worker may be unable to check a phone. Our design puts threshold checks and a buzzer or vibration motor on the wearable itself. Bluetooth carries readings and warnings to a phone for a supervisor to review.
 

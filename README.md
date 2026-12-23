@@ -1,8 +1,34 @@
-# Rescue worker safety wearable
+# PSEUDONERDS | Smart rescue worker safety glove
 
-**Reconstructed prototype · ESP32-S3 · Arduino C++ · Bluetooth Low Energy**
+**Smart India Hackathon 2025 · Problem Statement 25213 · Hardware · Disaster Management**
 
-This is a new implementation based on the team’s [wearable design](docs/design.md). The original source was unavailable. Pin assignments, packet format, processing rules and dashboard were reconstructed. No field or on-body validation has been completed. This is a bench demonstration only. Do not use it for rescue, medical or workplace safety decisions.
+A glove-form wearable conceived for responders working in hazardous environments. It combines physiological sensing, environmental measurements and activity monitoring with local warnings and a proposed remote monitoring system.
+
+The SIH 2025 presentation is titled *Integrated Wearable Device for Real-Time Monitoring of Vital Parameters, Gas Exposure, and Fatigue*. The original team demo shows a physical glove assembly, flex strips and a monitoring interface with sensor fields, location, communication status and warning states.
+
+[![ESP32-S3 build](https://github.com/Rohith00755/esp32s3-worker-safety-wearable/actions/workflows/build.yml/badge.svg)](https://github.com/Rohith00755/esp32s3-worker-safety-wearable/actions/workflows/build.yml)
+
+## Explore the project
+
+- [SIH architecture, hardware and implementation status](docs/sih2025.md)
+- [Reconstructed ESP32-S3 firmware](firmware/Wearable/Wearable.ino) and [bench wiring](docs/wiring.md)
+- [BLE bench dashboard](dashboard/index.html) — sensor packet viewer with simulation
+- [SIH control centre demo](control-centre/index.html) — offline synthetic scenarios for telemetry, GPS fix, communication loss and alerts
+- [Host tests](tests/) and [verified firmware build](https://github.com/Rohith00755/esp32s3-worker-safety-wearable/actions/runs/51338595775)
+
+## Full SIH scope
+
+| Area | 2025 design | Repository today |
+|---|---|---|
+| MCU and sensors | ESP32-S3, MAX30102, BME688, MPU6050, flex | Reconstructed Arduino firmware, compiled and host-tested |
+| Additional gas sensing | Fermion MEMS module, MQ-7 shown in original dashboard | MQ-7/Fermion hardware not implemented in the public reconstruction |
+| Location and communications | NEO-6M GPS, SX1278 LoRa, Wi-Fi/cloud | Documented architecture and simulated control-centre states; board drivers and radio/network integration pending |
+| Local alerts | Vibration motor and sound alarm | Output code compiled; physical actuation pending |
+| AI/ML | Fatigue estimation and Bosch AI Studio | Basic inactivity rule in firmware; no trained model or validated classifier available |
+| Mobile and control centre | Flutter and remote dashboard | Reconstructed BLE web dashboard and separate synthetic control centre |
+| Power | SP1848-27145 thermoelectric generator | Proposed harvesting subsystem; no power budget or circuit validation available |
+
+The public code is a reconstruction because the original source is unavailable. Original footage confirms that a physical glove and a dashboard were demonstrated; it does not establish which telemetry values were sensor-driven or verify radio, GPS, AI, energy harvesting or detection accuracy. No field or on-body validation of this reconstruction has been completed. Use it only as a bench demonstration, never for rescue, workplace safety or medical decisions. No credentials, original unlisted media links or personal sensor records are published.
 
 ## Try the dashboard first
 
@@ -33,6 +59,7 @@ From the repository root with GCC and Node.js 18 or newer, run
 ```sh
 g++ -std=c++17 -Wall -Wextra tests/monitor.cpp -o monitor
 ./monitor | node tests/dashboard.js
+node tests/sih-demo.js
 ```
 
 Tests cover alert boundaries, sensor omissions, timer rollover, C++ to JavaScript frame decoding and simulated dashboard warnings. They cannot verify physical sensors, radio operation or target timing.
