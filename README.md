@@ -6,7 +6,7 @@ A glove-form wearable conceived for responders working in hazardous environments
 
 The SIH 2025 presentation is titled *Integrated Wearable Device for Real-Time Monitoring of Vital Parameters, Gas Exposure, and Fatigue*. The original team demo shows a physical glove assembly, flex strips and a monitoring interface with sensor fields, location, communication status and warning states.
 
-[![ESP32-S3 build](https://github.com/Rohith00755/esp32s3-worker-safety-wearable/actions/workflows/build.yml/badge.svg)](https://github.com/Rohith00755/esp32s3-worker-safety-wearable/actions/workflows/build.yml)
+[![ESP32-S3 build](https://github.com/Rohith00755/PSEUDONERDS-Smart-Rescue-Worker-Safety-Glove/actions/workflows/build.yml/badge.svg)](https://github.com/Rohith00755/PSEUDONERDS-Smart-Rescue-Worker-Safety-Glove/actions/workflows/build.yml)
 
 ## Explore the project
 
@@ -14,7 +14,7 @@ The SIH 2025 presentation is titled *Integrated Wearable Device for Real-Time Mo
 - [Reconstructed ESP32-S3 firmware](firmware/Wearable/Wearable.ino) and [bench wiring](docs/wiring.md)
 - [BLE bench dashboard](dashboard/index.html) — sensor packet viewer with simulation
 - [SIH control centre demo](control-centre/index.html) — offline synthetic scenarios for telemetry, GPS fix, communication loss and alerts
-- [Host tests](tests/) and [verified firmware build](https://github.com/Rohith00755/esp32s3-worker-safety-wearable/actions/runs/51338595775)
+- [Host tests](tests/) and [verified firmware build](https://github.com/Rohith00755/PSEUDONERDS-Smart-Rescue-Worker-Safety-Glove/actions/runs/51338595775)
 
 ## Full SIH scope
 
